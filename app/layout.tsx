@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
-import { BellRing, Compass, Newspaper, Sparkles, User } from "lucide-react";
+import { BellRing } from "lucide-react";
 
 import "./globals.css";
+import { PrimaryNavigation } from "@/components/primary-navigation";
 import { SearchAutocomplete } from "@/components/search-autocomplete";
 import { ToastProvider } from "@/components/toast";
 import { getSearchOptions } from "@/lib/gamepulse";
@@ -38,13 +39,6 @@ export const metadata: Metadata = {
   },
 };
 
-const nav = [
-  { href: "/browse", label: "Browse", icon: <Compass className="h-4 w-4" /> },
-  { href: "/feed", label: "Feed", icon: <Newspaper className="h-4 w-4" /> },
-  { href: "/critics", label: "Critics", icon: <Sparkles className="h-4 w-4" /> },
-  { href: "/me", label: "You", icon: <User className="h-4 w-4" /> },
-];
-
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const searchOptions = await getSearchOptions();
 
@@ -65,14 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                       <p className="text-sm text-slate-300">The pulse of the board game world</p>
                     </div>
                   </Link>
-                  <nav role="navigation" aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
-                    {nav.map((item) => (
-                      <Link key={item.href} href={item.href} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
-                        {item.icon}
-                        {item.label}
-                      </Link>
-                    ))}
-                  </nav>
+                  <PrimaryNavigation />
                 </div>
                 <div className="flex items-center gap-3">
                   <SearchAutocomplete options={searchOptions} />
@@ -81,14 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   </span>
                 </div>
               </div>
-              <nav role="navigation" aria-label="Mobile navigation" className="flex items-center gap-2 overflow-x-auto lg:hidden">
-                {nav.map((item) => (
-                  <Link key={item.href} href={item.href} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">
-                    {item.icon}
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
+              <PrimaryNavigation mobile />
             </div>
           </header>
           {children}
