@@ -41,7 +41,7 @@ export default async function MePage() {
 
         <div className="rounded-[2.5rem] border border-slate-200 bg-white p-6 shadow-sm">
           <SectionHeading eyebrow="Taste profile" title="What your ratings reveal" description="Generated from your actual ratings and used to personalize critic matches and predicted scores." />
-          <div className="mt-6"><TasteProfileChart profile={tasteProfile} /></div>
+          <div className="mt-6"><TasteProfileChart profile={tasteProfile} label={`${user.name} taste profile`} showSummary /></div>
         </div>
       </section>
 

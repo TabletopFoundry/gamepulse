@@ -71,7 +71,7 @@ export default async function CriticPage({ params }: { params: Promise<{ slug: s
 
           <div className="rounded-[2.5rem] border border-slate-200 bg-white p-6 shadow-sm">
             <SectionHeading eyebrow="Taste profile" title="What this critic tends to reward" />
-            <div className="mt-5"><TasteProfileChart profile={critic.tasteProfile} /></div>
+            <div className="mt-5"><TasteProfileChart profile={critic.tasteProfile} label={`${critic.name} taste profile`} showSummary /></div>
           </div>
         </div>
       </section>
