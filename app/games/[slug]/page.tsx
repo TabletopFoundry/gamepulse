@@ -34,7 +34,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
   const data = await getCachedGamePageData(slug);
   if (!data) notFound();
 
-  const { game, awards, criticReviews, communityReviews, priceComparison, similarGames, onWatchlist, onWishlist, personalizedScore, matchedCritics } = data;
+  const { game, awards, criticReviews, communityReviews, priceComparison, similarGames, onWatchlist, onWishlist, personalizedScore, matchedCritics, currentUserReview } = data;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -156,8 +156,14 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
 
       <section className="grid gap-8 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="space-y-6">
-          <SectionHeading eyebrow="Community reviews" title="Audience pulse" description="Rate from 1–10 and leave a short 280-character review." />
-          <ReviewForm gameSlug={game.slug} gameId={game.id} />
+          <SectionHeading
+            eyebrow="Community reviews"
+            title="Audience pulse"
+            description={currentUserReview
+              ? "Update your 1–10 rating and refine your short review whenever your opinion changes."
+              : "Rate from 1–10 and leave a short 280-character review."}
+          />
+          <ReviewForm gameSlug={game.slug} gameId={game.id} existingReview={currentUserReview} />
 
           {communityReviews.length ? (
             <div className="grid gap-4">

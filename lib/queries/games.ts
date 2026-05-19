@@ -82,6 +82,12 @@ export async function getGamePageData(slug: string) {
   const priceComparison = db.prepare(`SELECT retailer, price, shipping, label FROM game_prices WHERE game_id = ? ORDER BY price ASC`).all(game.id) as Array<{ retailer: string; price: number; shipping: string; label: string }>;
   const awards = db.prepare(`SELECT award_name, award_year, result FROM awards WHERE game_id = ? ORDER BY award_year DESC`).all(game.id) as Array<{ award_name: string; award_year: number; result: string }>;
   const currentUser = getCurrentUser();
+  const currentUserReview = db.prepare(`
+    SELECT rating, review, created_at
+    FROM community_reviews
+    WHERE game_id = ? AND user_id = ?
+    LIMIT 1
+  `).get(game.id, currentUser.id) as { rating: number; review: string; created_at: string } | undefined;
   const matchedCritics = await getMatchedCritics();
   const userListRows = db.prepare(`SELECT list_type FROM user_lists WHERE user_id = ? AND game_id = ?`).all(currentUser.id, game.id) as Array<{ list_type: string }>;
   const listTypes = new Set(userListRows.map((row) => row.list_type));
@@ -129,6 +135,13 @@ export async function getGamePageData(slug: string) {
     priceComparison,
     similarGames,
     currentUser,
+    currentUserReview: currentUserReview
+      ? {
+        rating: currentUserReview.rating,
+        review: currentUserReview.review,
+        createdAt: currentUserReview.created_at,
+      }
+      : null,
     onWatchlist: listTypes.has("watchlist"),
     onWishlist: listTypes.has("wishlist"),
     personalizedScore,
