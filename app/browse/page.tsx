@@ -40,6 +40,44 @@ function buildBrowseHref({
   return queryString ? `/browse?${queryString}` : "/browse";
 }
 
+function activeBrowseFilters({
+  query,
+  category,
+  players,
+  complexity,
+  sort,
+}: {
+  query: string;
+  category: string;
+  players: string;
+  complexity: string;
+  sort: string;
+}) {
+  const filters: Array<{ label: string; value: string }> = [];
+
+  if (query) filters.push({ label: "Query", value: `“${query}”` });
+  if (category !== "all") filters.push({ label: "Category", value: category });
+  if (players !== "all") filters.push({ label: "Players", value: players });
+  if (complexity !== "all") {
+    filters.push({
+      label: "Complexity",
+      value: complexity[0]?.toUpperCase() ? complexity[0].toUpperCase() + complexity.slice(1) : complexity,
+    });
+  }
+  if (sort !== "score") {
+    filters.push({
+      label: "Sort",
+      value: sort === "trending"
+        ? "Trending"
+        : sort === "newest"
+          ? "Newest"
+          : "Most reviewed",
+    });
+  }
+
+  return filters;
+}
+
 export default async function BrowsePage({
   searchParams,
 }: {
@@ -53,6 +91,7 @@ export default async function BrowsePage({
   const sort = getSingle(params.sort) ?? "score";
   const rawPage = Number.parseInt(getSingle(params.page) ?? "1", 10);
   const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+  const activeFilters = activeBrowseFilters({ query, category, players, complexity, sort });
   const { games, categories, awards, autocomplete, pagination } = await getBrowseData({ query, category, players, complexity, sort, page });
 
   return (
@@ -120,7 +159,19 @@ export default async function BrowsePage({
             eyebrow="Results"
             title={`${pagination.totalResults} ${pagination.totalResults === 1 ? "game" : "games"} in the pulse`}
             description={`Showing ${games.length} result${games.length === 1 ? "" : "s"} on page ${pagination.page} of ${pagination.totalPages}.`}
+            action={activeFilters.length ? <Link href="/browse" className="inline-flex items-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Clear all filters</Link> : null}
           />
+          {activeFilters.length ? (
+            <div className="flex flex-wrap gap-2 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+              {activeFilters.map((filter) => (
+                <span key={`${filter.label}-${filter.value}`} className="rounded-full bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700">
+                  {filter.label}: {filter.value}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">No extra filters applied — you&apos;re seeing the full discovery catalog.</p>
+          )}
           {games.length ? (
             <>
               <div className="grid gap-6 md:grid-cols-2">
@@ -155,7 +206,14 @@ export default async function BrowsePage({
               ) : null}
             </>
           ) : (
-            <EmptyState title="No games match those filters yet" copy="Try broadening the category or complexity filters, or jump directly to a title from the autocomplete list." />
+            <div className="space-y-4">
+              <EmptyState title="No games match those filters yet" copy={activeFilters.length ? "Try clearing one or more active filters, or jump directly to a suggested title to get back to the pulse." : "Try broadening the category or complexity filters, or jump directly to a title from the autocomplete list."} />
+              {activeFilters.length ? (
+                <Link href="/browse" className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white">
+                  Reset all filters
+                </Link>
+              ) : null}
+            </div>
           )}
         </div>
 
