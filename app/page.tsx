@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Award, Flame, Mail, TrendingUp } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Flame, Mail, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 
 import { GameGridCard, PageShell, SectionHeading, formatDate } from "@/components/gamepulse-ui";
@@ -113,6 +113,9 @@ export default function HomePage() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link href={`/games/${review.game_slug}`} className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white">Open game page</Link>
                   <Link href={`/critics/${review.critic_slug}`} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Critic profile</Link>
+                  <Link href={review.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                    Open original <ArrowUpRight className="h-4 w-4" />
+                  </Link>
                 </div>
               </article>
             ))}

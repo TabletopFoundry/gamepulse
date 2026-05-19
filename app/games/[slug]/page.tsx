@@ -1,7 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Bookmark, Clock3, Heart, ShoppingBag, Star, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bookmark, Clock3, Heart, ShoppingBag, Star, Users } from "lucide-react";
 import type { Metadata } from "next";
 
 import { ConsensusBadge, CriticAvatar, EmptyState, GameGridCard, PageShell, ScoreCard, SectionHeading, StatPill, formatDate } from "@/components/gamepulse-ui";
@@ -109,6 +109,11 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
                 </div>
                 <p className="mt-5 text-sm font-semibold uppercase tracking-[0.28em] text-slate-400">{review.verdict} · {formatDate(review.publishedAt)}</p>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{review.excerpt}</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link href={review.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                    Open original review <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>

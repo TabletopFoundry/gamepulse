@@ -1,7 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart } from "lucide-react";
 import type { Metadata } from "next";
 
 import { TasteProfileChart } from "@/components/client-widgets";
@@ -89,7 +89,12 @@ export default async function CriticPage({ params }: { params: Promise<{ slug: s
                 <div className="rounded-full bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-600">{review.score}/100</div>
               </div>
               <p className="mt-4 text-sm leading-7 text-slate-600">{review.excerpt}</p>
-              <Link href={`/games/${review.game_slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-950">Compare on game page <ArrowRight className="h-4 w-4" /></Link>
+              <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold text-slate-950">
+                <Link href={`/games/${review.game_slug}`} className="inline-flex items-center gap-2">Compare on game page <ArrowRight className="h-4 w-4" /></Link>
+                <Link href={review.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-slate-700">
+                  Open original <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
