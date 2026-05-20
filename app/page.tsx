@@ -75,9 +75,9 @@ export default function HomePage() {
 
           <div className="rounded-[2.5rem] border border-slate-200 bg-gradient-to-br from-white to-rose-50 p-6 shadow-sm">
             <div className="flex items-center gap-3 text-slate-900"><Mail className="h-5 w-5 text-rose-500" aria-hidden="true" /><span className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Newsletter signup</span></div>
-            <p className="mt-4 text-sm leading-7 text-slate-600">Get the weekly editorial digest: top reviews, awards movement, and deal alerts tailored to your taste profile.</p>
+            <p className="mt-4 text-sm leading-7 text-slate-600">Preview the weekly editorial digest: top reviews, awards movement, and deal alerts tailored to your taste profile.</p>
             <NewsletterForm />
-            <p className="mt-3 text-xs leading-6 text-slate-500">Need to remove your email later? <Link href="/newsletter/manage" className="font-semibold text-slate-700 underline underline-offset-4">Manage newsletter preferences</Link>.</p>
+            <p className="mt-3 text-xs leading-6 text-slate-500">MVP note: newsletter signups are stored locally in this demo, so the confirmation toast reflects a saved signup instead of a live email send. Need to remove your email later? <Link href="/newsletter/manage" className="font-semibold text-slate-700 underline underline-offset-4">Manage newsletter preferences</Link>.</p>
           </div>
         </div>
       </section>

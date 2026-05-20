@@ -209,7 +209,7 @@ export async function subscribeNewsletter(_prev: ActionResult | null, formData: 
   revalidatePath("/");
   revalidatePath("/newsletter/manage");
 
-  return { success: true, message: "You're in! Check your inbox." };
+  return { success: true, message: "Signup saved. This demo now remembers your email in the current browser." };
 }
 
 export async function deleteNewsletterSignup(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
