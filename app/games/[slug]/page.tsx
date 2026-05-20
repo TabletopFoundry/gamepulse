@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bookmark, Clock3, Heart, ShoppingBag, Star, U
 import type { Metadata } from "next";
 
 import { ConsensusBadge, CriticAvatar, EmptyState, GameGridCard, PageShell, ScoreCard, SectionHeading, StatPill, formatDate } from "@/components/gamepulse-ui";
+import { getCriticMatchSignal } from "@/lib/match-signal";
 import { safeJsonLd } from "@/lib/utils";
 import { ReviewForm, UserListForm } from "@/components/action-forms";
 import { getGamePageData } from "@/lib/gamepulse";
@@ -202,16 +203,22 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
           </div>
           <div className="rounded-[2.5rem] border border-slate-200 bg-gradient-to-br from-rose-50 to-white p-6 shadow-sm">
             <div className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.28em] text-rose-500"><ShoppingBag className="h-4 w-4" /> Your critics for this game</div>
+            <p className="mt-3 text-sm leading-7 text-slate-600">Taste-fit scores blend shared rating overlap with your broader profile, so each card now shows how much direct history is behind the number.</p>
             <div className="mt-5 space-y-3">
-              {matchedCritics.map((critic) => (
-                <Link key={critic.slug} href={`/critics/${critic.slug}`} className="flex items-center justify-between rounded-[1.5rem] border border-white bg-white px-4 py-4 shadow-sm">
-                  <div>
-                    <p className="font-semibold text-slate-950">{critic.name}</p>
-                    <p className="text-sm text-slate-500">Taste match {critic.matchPercent}%</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
-                </Link>
-              ))}
+              {matchedCritics.map((critic) => {
+                const matchSignal = getCriticMatchSignal(critic.overlapCount);
+
+                return (
+                  <Link key={critic.slug} href={`/critics/${critic.slug}`} className="flex items-center justify-between rounded-[1.5rem] border border-white bg-white px-4 py-4 shadow-sm">
+                    <div>
+                      <p className="font-semibold text-slate-950">{critic.name}</p>
+                      <p className="text-sm text-slate-500">Taste fit {critic.matchPercent}%</p>
+                      <p className="mt-1 text-xs uppercase tracking-[0.22em] text-slate-400">{matchSignal.overlapSummary} · {matchSignal.label}</p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-slate-400" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

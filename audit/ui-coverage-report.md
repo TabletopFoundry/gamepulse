@@ -25,7 +25,7 @@ Fresh fourth-pass audit of the live `gamepulse` codebase after reviewing the App
 
 | ID | Severity | Finding | Evidence |
 | --- | --- | --- | --- |
-| UX-01 | [MAJOR] | Critic match percentages still read as equally trustworthy even when overlap is thin. The directory cards and the game-detail “Your critics for this game” rail surface a percentage with no signal-strength context, while the critic profile copy still reads as a hard “align X% of the time” statement. | `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx`, `lib/scoring.ts`, `lib/queries/user.ts` |
+| UX-01 | [MAJOR] | Critic match percentages still read as equally trustworthy even when overlap is thin. The directory cards and the game-detail “Your critics for this game” rail surface a percentage with no signal-strength context, while the critic profile copy still reads as a hard “align X% of the time” statement. | `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx`, `lib/match-signal.ts`, `lib/queries/user.ts` |
 | UX-02 | [MAJOR] | The critics directory makes “Open profile” the only primary action even though following is the core ranking-dependent task there. Users must take an avoidable extra hop to follow or unfollow a critic they have already evaluated in the list. | `app/critics/page.tsx`, `components/action-forms.tsx`, `lib/actions.ts` |
 | UX-03 | [MINOR] | `LazyTasteProfileChart` renders a silent blank rectangle before intersection, so the most chart-heavy surface in the critics directory looks empty instead of intentionally loading. | `components/client-widgets.tsx`, `app/critics/page.tsx` |
 | UX-04 | [MINOR] | Route loading states are visual-only skeletons. There is no meaningful status text telling assistive-tech users whether the app is loading browse results, a critic profile, the dashboard, or a game page. | `app/loading.tsx`, `app/browse/loading.tsx`, `app/critics/loading.tsx`, `app/critics/[slug]/loading.tsx`, `app/feed/loading.tsx`, `app/games/[slug]/loading.tsx`, `app/me/loading.tsx`, `components/gamepulse-ui.tsx` |
@@ -35,7 +35,7 @@ Fresh fourth-pass audit of the live `gamepulse` codebase after reviewing the App
 
 | Remediation | Scope | Effort | Planned implementation | Files |
 | --- | --- | --- | --- | --- |
-| Add match-signal transparency | UX-01 | [S] | Introduce overlap-based signal labels/copy so critic percentages read as taste-fit scores with visible confidence context instead of absolute truth claims. | `lib/scoring.ts`, `lib/scoring.test.ts`, `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx` |
+| Add match-signal transparency | UX-01 | [S] | Introduce overlap-based signal labels/copy so critic percentages read as taste-fit scores with visible confidence context instead of absolute truth claims. | `lib/match-signal.ts`, `lib/match-signal.test.ts`, `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx` |
 | Add follow controls to the directory | UX-02 | [XS] | Surface follow/unfollow directly on critic cards so users can act from the ranked list without opening every profile first. | `app/critics/page.tsx`, `components/action-forms.tsx` |
 | Replace blank chart placeholders | UX-03 | [XS] | Swap the empty lazy-chart shell for a visible lightweight placeholder that still reads as an intentional taste-chart loading state. | `components/client-widgets.tsx` |
 | Announce route loading states | UX-04 | [S] | Add reusable loading-status copy to each route-level skeleton so loading states stay meaningful for screen-reader and low-context users. | `components/gamepulse-ui.tsx`, `app/loading.tsx`, `app/browse/loading.tsx`, `app/critics/loading.tsx`, `app/critics/[slug]/loading.tsx`, `app/feed/loading.tsx`, `app/games/[slug]/loading.tsx`, `app/me/loading.tsx` |
@@ -55,7 +55,7 @@ Fresh fourth-pass audit of the live `gamepulse` codebase after reviewing the App
 
 | Remediation | Status | Files |
 | --- | --- | --- |
-| Add match-signal transparency | ⏳ Planned | `lib/scoring.ts`, `lib/scoring.test.ts`, `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx` |
+| Add match-signal transparency | ✅ Implemented | `lib/match-signal.ts`, `lib/match-signal.test.ts`, `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx` |
 | Add follow controls to the directory | ⏳ Planned | `app/critics/page.tsx`, `components/action-forms.tsx` |
 | Replace blank chart placeholders | ⏳ Planned | `components/client-widgets.tsx` |
 | Announce route loading states | ⏳ Planned | `components/gamepulse-ui.tsx`, `app/loading.tsx`, `app/browse/loading.tsx`, `app/critics/loading.tsx`, `app/critics/[slug]/loading.tsx`, `app/feed/loading.tsx`, `app/games/[slug]/loading.tsx`, `app/me/loading.tsx` |

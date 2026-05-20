@@ -8,6 +8,7 @@ import { TasteProfileChart } from "@/components/client-widgets";
 import { CriticAvatar, PageShell, SectionHeading, StatPill, formatDate } from "@/components/gamepulse-ui";
 import { FollowCriticForm } from "@/components/action-forms";
 import { getCriticPageData } from "@/lib/gamepulse";
+import { getCriticMatchSignal } from "@/lib/match-signal";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,7 @@ export default async function CriticPage({ params }: { params: Promise<{ slug: s
   if (!data) notFound();
 
   const { critic, matchedCritic, followed, reviews, favoriteGenres } = data;
+  const matchSignal = matchedCritic ? getCriticMatchSignal(matchedCritic.overlapCount) : null;
 
   return (
     <PageShell>
@@ -53,11 +55,15 @@ export default async function CriticPage({ params }: { params: Promise<{ slug: s
             <StatPill label={`Preferred complexity ${critic.preferredComplexity.toFixed(1)}/5`} />
             {favoriteGenres.map((genre) => <StatPill key={genre} label={genre} />)}
           </div>
-          {matchedCritic ? (
+          {matchedCritic && matchSignal ? (
             <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-rose-300">Taste match</p>
-              <p className="mt-3 text-2xl font-semibold">You and {critic.name.split(" ")[0]} align {matchedCritic.matchPercent}% of the time.</p>
-              <p className="mt-2 text-sm text-slate-300">Built from rating correlation across {matchedCritic.overlapCount} overlapping games plus profile similarity.</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-rose-300">Taste fit</p>
+              <p className="mt-3 text-2xl font-semibold">Current fit score: {matchedCritic.matchPercent}%.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-rose-200">{matchSignal.label}</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">{matchSignal.overlapSummary}</span>
+              </div>
+              <p className="mt-3 text-sm text-slate-300">{matchSignal.detail}</p>
             </div>
           ) : null}
         </div>
