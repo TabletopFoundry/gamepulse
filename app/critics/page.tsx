@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import type { Metadata } from "next";
 
+import { FollowCriticForm } from "@/components/action-forms";
 import { LazyTasteProfileChart } from "@/components/client-widgets";
 import { CriticAvatar, PageShell, SectionHeading } from "@/components/gamepulse-ui";
 import { getCriticDirectory } from "@/lib/gamepulse";
@@ -57,7 +59,19 @@ export default async function CriticsDirectoryPage() {
                 <div className="mt-5 flex flex-wrap gap-2">
                   {critic.topGenres.map((genre) => <span key={genre} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{genre}</span>)}
                 </div>
-                <Link href={`/critics/${critic.slug}`} className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Open profile</Link>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <FollowCriticForm
+                    criticSlug={critic.slug}
+                    criticId={critic.id}
+                    formClassName="mt-0"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${critic.followed ? "bg-rose-500 text-white" : "border border-slate-300 text-slate-700"}`}
+                    pendingText={critic.followed ? "Unfollowing…" : "Following…"}
+                  >
+                    <Heart className="h-4 w-4" />
+                    {critic.followed ? "Following" : "Follow critic"}
+                  </FollowCriticForm>
+                  <Link href={`/critics/${critic.slug}`} className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Open profile</Link>
+                </div>
               </article>
             );
           })}

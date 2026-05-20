@@ -213,18 +213,20 @@ export function FollowCriticForm({
   children,
   className,
   pendingText,
+  formClassName = "mt-5",
 }: {
   criticSlug: string;
   criticId: number;
   children: React.ReactNode;
   className: string;
   pendingText: string;
+  formClassName?: string;
 }) {
   const [state, formAction] = useActionState(toggleFollowCritic, null);
   useActionToast(state);
 
   return (
-    <form action={formAction} className="mt-5">
+    <form action={formAction} className={formClassName}>
       <input type="hidden" name="path" value={`/critics/${criticSlug}`} />
       <input type="hidden" name="criticId" value={criticId} />
       <SubmitButton className={className} pendingText={pendingText}>{children}</SubmitButton>
