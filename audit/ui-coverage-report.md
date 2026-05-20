@@ -58,7 +58,7 @@ Fresh fourth-pass audit of the live `gamepulse` codebase after reviewing the App
 | Add match-signal transparency | ✅ Implemented | `lib/match-signal.ts`, `lib/match-signal.test.ts`, `app/critics/page.tsx`, `app/critics/[slug]/page.tsx`, `app/games/[slug]/page.tsx` |
 | Add follow controls to the directory | ✅ Implemented | `app/critics/page.tsx`, `components/action-forms.tsx` |
 | Replace blank chart placeholders | ⏳ Planned | `components/client-widgets.tsx` |
-| Announce route loading states | ⏳ Planned | `components/gamepulse-ui.tsx`, `app/loading.tsx`, `app/browse/loading.tsx`, `app/critics/loading.tsx`, `app/critics/[slug]/loading.tsx`, `app/feed/loading.tsx`, `app/games/[slug]/loading.tsx`, `app/me/loading.tsx` |
+| Announce route loading states | ✅ Implemented | `components/gamepulse-ui.tsx`, `app/loading.tsx`, `app/browse/loading.tsx`, `app/critics/loading.tsx`, `app/critics/[slug]/loading.tsx`, `app/feed/loading.tsx`, `app/games/[slug]/loading.tsx`, `app/me/loading.tsx` |
 | Align retailer disclosure with the demo | ⏳ Planned | `app/games/[slug]/page.tsx` |
 
 ### Validation Target

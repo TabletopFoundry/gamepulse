@@ -127,6 +127,10 @@ export function EmptyState({ title, copy }: { title: string; copy: string }) {
   );
 }
 
+export function LoadingAnnouncement({ message }: { message: string }) {
+  return <p role="status" aria-live="polite" className="sr-only">{message}</p>;
+}
+
 export function FooterCard({ title, value, icon }: { title: string; value: string; icon: React.ReactNode }) {
   return (
     <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm" role="group" aria-label={`${title}: ${value}`}>

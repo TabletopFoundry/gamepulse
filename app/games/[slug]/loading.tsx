@@ -1,6 +1,9 @@
+import { LoadingAnnouncement } from "@/components/gamepulse-ui";
+
 export default function GameDetailLoading() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+    <main aria-busy="true" className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+      <LoadingAnnouncement message="Loading the game score breakdown." />
       <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
         <div className="h-72 animate-pulse rounded-[2.5rem] bg-slate-200/60" />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
