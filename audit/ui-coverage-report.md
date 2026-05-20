@@ -209,3 +209,20 @@
 | 4 | 2 | Header search autocomplete | [MAJOR] | [S] |
 | 5 | 3 | Browse filters and active query context | [MAJOR] | [XS] |
 | 6 | 1 | Primary navigation state | [MAJOR] | [XS] |
+
+## Phase B — Implemented vs. Deferred
+
+### Implemented
+- **Remediation #1** — Active-route navigation shipped in `components/primary-navigation.tsx` and `app/layout.tsx`.
+- **Remediation #2** — Search submit/no-results/browse-all feedback shipped in `components/search-autocomplete.tsx`.
+- **Remediation #3** — Active-filter chips and reset affordances shipped in `app/browse/page.tsx`.
+- **Remediation #4** — Accessible taste summaries shipped in `components/client-widgets.tsx`, `app/me/page.tsx`, `app/critics/page.tsx`, and `app/critics/[slug]/page.tsx`.
+- **Remediation #5** — Review edit-state disclosure and live length feedback shipped in `components/action-forms.tsx`, `lib/queries/games.ts`, and `app/games/[slug]/page.tsx`.
+- **Remediation #6** — Original-source review links shipped in `app/page.tsx`, `app/games/[slug]/page.tsx`, `app/critics/[slug]/page.tsx`, and `lib/queries/critics.ts`.
+
+### Deferred
+- None. All UX remediations from this audit were implemented in this run.
+
+### Validation
+- `npm run check` ✅
+- Runtime smoke checks via `curl` on `/browse?category=Strategy`, `/games/7-wonders-duel`, `/critics/benji-cruz`, and `/me` ✅
