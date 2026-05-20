@@ -126,6 +126,6 @@ Fresh third-pass UX audit of the current `gamepulse` codebase after reviewing th
 | --- | --- | --- |
 | Honest local newsletter feedback | ✅ Implemented | `app/page.tsx`, `lib/actions.ts` |
 | Canonical browse category normalization | ✅ Implemented | `lib/query-params.ts`, `lib/query-params.test.ts`, `lib/queries/games.ts`, `app/browse/page.tsx` |
-| Low-data match-state guidance on `/me` | ⏳ Planned | `app/me/page.tsx` |
+| Low-data match-state guidance on `/me` | ✅ Implemented | `app/me/page.tsx` |
 | Error-boundary escape hatches | ⏳ Planned | `app/error.tsx`, `app/global-error.tsx` |
 | 404 CTA alignment | ⏳ Planned | `app/not-found.tsx` |

@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 
 export default async function MePage() {
   const { user, ratings, ratingsCount, tasteProfile, matchedCritics, watchlist, wishlist, personalizedPicks } = await getUserDashboard();
+  const fullMatchUnlockCount = 10;
+  const hasFullCriticMatches = ratingsCount >= fullMatchUnlockCount;
+  const ratingsNeededForFullMatches = Math.max(fullMatchUnlockCount - ratingsCount, 0);
 
   return (
     <PageShell>
@@ -29,8 +32,9 @@ export default async function MePage() {
               <p className="mt-2 text-sm text-slate-300">Rated games</p>
             </div>
             <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5">
-              <div className="text-3xl font-semibold">{matchedCritics[0]?.matchPercent ?? 0}%</div>
-              <p className="mt-2 text-sm text-slate-300">Top critic match</p>
+              <div className="text-3xl font-semibold">{hasFullCriticMatches ? `${matchedCritics[0]?.matchPercent ?? 0}%` : ratingsNeededForFullMatches}</div>
+              <p className="mt-2 text-sm text-slate-300">{hasFullCriticMatches ? "Top critic match" : `${ratingsNeededForFullMatches === 1 ? "Rating" : "Ratings"} to unlock full matches`}</p>
+              {!hasFullCriticMatches ? <p className="mt-2 text-xs text-slate-400">Correlation-backed critic cards unlock after 10 ratings.</p> : null}
             </div>
             <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5">
               <div className="text-3xl font-semibold">{watchlist.length + wishlist.length}</div>
@@ -46,8 +50,14 @@ export default async function MePage() {
       </section>
 
       <section className="space-y-6">
-        <SectionHeading eyebrow="Your critics" title="Best reviewer matches" description={ratingsCount >= 10 ? "Taste-matched using rating correlation plus profile similarity." : "Rate 10+ games to unlock full taste matching."} />
-        {ratingsCount >= 10 ? (
+        <SectionHeading
+          eyebrow="Your critics"
+          title="Best reviewer matches"
+          description={hasFullCriticMatches
+            ? "Taste-matched using rating correlation plus profile similarity."
+            : `GamePulse is still learning from your ratings. Add ${ratingsNeededForFullMatches} more game${ratingsNeededForFullMatches === 1 ? "" : "s"} to unlock correlation-backed critic matches.`}
+        />
+        {hasFullCriticMatches ? (
           <div className="grid gap-4 lg:grid-cols-2">
             {matchedCritics.slice(0, 6).map((critic) => (
               <Link key={critic.slug} href={`/critics/${critic.slug}`} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-rose-200">
@@ -69,7 +79,7 @@ export default async function MePage() {
             ))}
           </div>
         ) : (
-          <EmptyState title="Keep rating games to unlock Your Critics" copy="Once you rate 10 or more games, GamePulse surfaces the reviewers whose scores most closely align with yours." />
+          <EmptyState title="Keep rating games to unlock Your Critics" copy={`Rate ${ratingsNeededForFullMatches} more game${ratingsNeededForFullMatches === 1 ? "" : "s"} to unlock the reviewers whose scores most closely align with yours.`} />
         )}
       </section>
 
