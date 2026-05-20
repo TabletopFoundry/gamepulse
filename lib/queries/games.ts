@@ -2,7 +2,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db";
 import { DEFAULT_REVALIDATE } from "@/lib/config";
-import { normalizeBrowseFilters } from "@/lib/query-params";
+import { normalizeBrowseSearchParams } from "@/lib/query-params";
 import { cosineSimilarity, getPersonalizedScore } from "@/lib/scoring";
 import { safeJsonParse, escapeLike } from "@/lib/utils";
 import type { RawGame, GameCardData, CommunityReview } from "./types";
@@ -150,16 +150,12 @@ export async function getGamePageData(slug: string) {
   };
 }
 
-export async function getBrowseData(filters: {
-  query?: string;
-  category?: string;
-  players?: string;
-  complexity?: string;
-  sort?: string;
-  page?: number;
-}) {
+export async function getBrowseData(searchParams: Record<string, string | string[] | undefined>) {
   const db = getDb();
-  const normalizedFilters = normalizeBrowseFilters(filters);
+  const categories = (db.prepare(`SELECT DISTINCT categories FROM games`).all() as Array<{ categories: string }>)
+    .flatMap((row) => safeJsonParse<string[]>(row.categories, []));
+  const uniqueCategories = Array.from(new Set(categories)).sort();
+  const normalizedFilters = normalizeBrowseSearchParams(searchParams, uniqueCategories);
   const query = normalizedFilters.query.toLowerCase();
   const requestedPage = normalizedFilters.page;
 
@@ -229,10 +225,6 @@ export async function getBrowseData(filters: {
 
   const games = (db.prepare(`SELECT * FROM games ${whereClause} ORDER BY ${orderBy} LIMIT ? OFFSET ?`).all(...params, BROWSE_PAGE_SIZE, offset) as RawGame[]).map(parseGame);
 
-  const categories = (db.prepare(`SELECT DISTINCT categories FROM games`).all() as Array<{ categories: string }>)
-    .flatMap((row) => safeJsonParse<string[]>(row.categories, []));
-  const uniqueCategories = Array.from(new Set(categories)).sort();
-
   const awards = getAwardsTracker();
   const autocomplete = (await getSearchOptions())
     .filter((game) => !query || game.title.toLowerCase().includes(query))
@@ -243,6 +235,7 @@ export async function getBrowseData(filters: {
     categories: uniqueCategories,
     awards,
     autocomplete,
+    filters: normalizedFilters,
     pagination: {
       page,
       pageSize: BROWSE_PAGE_SIZE,

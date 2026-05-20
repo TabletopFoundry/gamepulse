@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 
 import { EmptyState, GameGridCard, PageShell, SectionHeading } from "@/components/gamepulse-ui";
 import { getBrowseData } from "@/lib/gamepulse";
-import { normalizeBrowseSearchParams } from "@/lib/query-params";
 
 export const dynamic = "force-dynamic";
 
@@ -84,9 +83,9 @@ export default async function BrowsePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const { query, category, players, complexity, sort, page } = normalizeBrowseSearchParams(params);
+  const { games, categories, awards, autocomplete, filters, pagination } = await getBrowseData(params);
+  const { query, category, players, complexity, sort } = filters;
   const activeFilters = activeBrowseFilters({ query, category, players, complexity, sort });
-  const { games, categories, awards, autocomplete, pagination } = await getBrowseData({ query, category, players, complexity, sort, page });
 
   return (
     <PageShell>

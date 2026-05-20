@@ -50,16 +50,46 @@ test("normalizeBrowseFilters falls back for invalid enum values", () => {
   );
 });
 
+test("normalizeBrowseFilters canonicalizes categories against known options", () => {
+  assert.deepEqual(
+    normalizeBrowseFilters(
+      {
+        category: "strategy",
+        players: "ALL",
+        complexity: "medium",
+        sort: "score",
+      },
+      ["Strategy", "Party", "Cooperative"],
+    ),
+    {
+      query: "",
+      category: "Strategy",
+      players: "all",
+      complexity: "medium",
+      sort: "score",
+      page: 1,
+    },
+  );
+
+  assert.equal(
+    normalizeBrowseFilters({ category: "deckbuilder" }, ["Strategy", "Party"]).category,
+    "all",
+  );
+});
+
 test("normalizeBrowseSearchParams unwraps arrays and sanitizes page", () => {
   assert.deepEqual(
-    normalizeBrowseSearchParams({
-      query: ["Heat", "ignored"],
-      category: ["Racing"],
-      players: ["5+"],
-      complexity: ["HEAVY"],
-      sort: ["MOST-REVIEWED"],
-      page: ["0"],
-    }),
+    normalizeBrowseSearchParams(
+      {
+        query: ["Heat", "ignored"],
+        category: ["racing"],
+        players: ["5+"],
+        complexity: ["HEAVY"],
+        sort: ["MOST-REVIEWED"],
+        page: ["0"],
+      },
+      ["Racing", "Strategy"],
+    ),
     {
       query: "Heat",
       category: "Racing",
