@@ -154,7 +154,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
                   </div>
                 </div>
               ))}
-              <p className="mt-3 text-xs leading-5 text-slate-400">Prices may include affiliate links. GamePulse may earn a commission at no extra cost to you.</p>
+              <p className="mt-3 text-xs leading-5 text-slate-400">Mock price snapshots only — this demo does not include live retailer checkout or affiliate links yet.</p>
             </div>
           </div>
         </div>
