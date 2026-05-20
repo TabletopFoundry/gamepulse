@@ -114,18 +114,22 @@ export default async function MePage() {
 
         <div className="space-y-6">
           <SectionHeading eyebrow="Recent ratings" title="Your latest community reviews" />
-          <div className="grid gap-4">
-            {ratings.slice(0, 8).map((rating) => (
-              <article key={`${rating.slug}-${rating.created_at}`} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex items-center justify-between gap-4">
-                  <Link href={`/games/${rating.slug}`} className="text-lg font-semibold text-slate-950">{rating.title}</Link>
-                  <span className="rounded-full bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-600">{rating.rating.toFixed(1)}/10</span>
-                </div>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{rating.review}</p>
-                <p className="mt-3 text-xs uppercase tracking-[0.28em] text-slate-400">{formatDate(rating.created_at)}</p>
-              </article>
-            ))}
-          </div>
+          {ratings.length ? (
+            <div className="grid gap-4">
+              {ratings.slice(0, 8).map((rating) => (
+                <article key={`${rating.slug}-${rating.created_at}`} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
+                  <div className="flex items-center justify-between gap-4">
+                    <Link href={`/games/${rating.slug}`} className="text-lg font-semibold text-slate-950">{rating.title}</Link>
+                    <span className="rounded-full bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-600">{rating.rating.toFixed(1)}/10</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{rating.review}</p>
+                  <p className="mt-3 text-xs uppercase tracking-[0.28em] text-slate-400">{formatDate(rating.created_at)}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <EmptyState title="No ratings yet" copy="Rate a game from any game page to start building your community profile and unlock richer taste matching." />
+          )}
         </div>
       </section>
     </PageShell>
