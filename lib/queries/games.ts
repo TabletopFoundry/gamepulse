@@ -2,6 +2,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db";
 import { DEFAULT_REVALIDATE } from "@/lib/config";
+import { normalizeBrowseFilters } from "@/lib/query-params";
 import { cosineSimilarity, getPersonalizedScore } from "@/lib/scoring";
 import { safeJsonParse, escapeLike } from "@/lib/utils";
 import type { RawGame, GameCardData, CommunityReview } from "./types";
@@ -158,8 +159,9 @@ export async function getBrowseData(filters: {
   page?: number;
 }) {
   const db = getDb();
-  const query = (filters.query ?? "").trim().toLowerCase();
-  const requestedPage = Number.isInteger(filters.page) && (filters.page ?? 0) > 0 ? (filters.page as number) : 1;
+  const normalizedFilters = normalizeBrowseFilters(filters);
+  const query = normalizedFilters.query.toLowerCase();
+  const requestedPage = normalizedFilters.page;
 
   const conditions: string[] = [];
   const params: (string | number)[] = [];
@@ -170,13 +172,13 @@ export async function getBrowseData(filters: {
     params.push(like, like, like);
   }
 
-  if (filters.category && filters.category !== "all") {
+  if (normalizedFilters.category !== "all") {
     conditions.push(`LOWER(categories) LIKE ? ESCAPE '\\'`);
-    params.push(`%"${escapeLike(filters.category.toLowerCase())}"%`);
+    params.push(`%"${escapeLike(normalizedFilters.category.toLowerCase())}"%`);
   }
 
-  if (filters.players && filters.players !== "all") {
-    switch (filters.players) {
+  if (normalizedFilters.players !== "all") {
+    switch (normalizedFilters.players) {
       case "1-2":
         conditions.push(`min_players <= 2 AND max_players >= 1`);
         break;
@@ -189,8 +191,8 @@ export async function getBrowseData(filters: {
     }
   }
 
-  if (filters.complexity && filters.complexity !== "all") {
-    switch (filters.complexity) {
+  if (normalizedFilters.complexity !== "all") {
+    switch (normalizedFilters.complexity) {
       case "light":
         conditions.push(`complexity < 2.3`);
         break;
@@ -204,7 +206,7 @@ export async function getBrowseData(filters: {
   }
 
   let orderBy: string;
-  switch (filters.sort) {
+  switch (normalizedFilters.sort) {
     case "trending":
       orderBy = `buzz DESC`;
       break;

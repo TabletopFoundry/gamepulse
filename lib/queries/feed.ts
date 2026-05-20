@@ -1,20 +1,20 @@
 import { getDb } from "@/lib/db";
 import { cosineSimilarity } from "@/lib/scoring";
+import { normalizeFeedFilter } from "@/lib/query-params";
 import { safeJsonParse } from "@/lib/utils";
 import type { TasteProfile } from "@/lib/taste";
 import type { RawGame } from "./types";
 import { parseGame } from "./parsers";
 import { getCurrentUser, getCurrentUserTasteProfile } from "./user";
 
-const VALID_FEED_FILTERS = new Set(["review", "news", "deals", "video"]);
-
 export function getFeedData(filter?: string) {
   const db = getDb();
   const user = getCurrentUser();
   const tasteProfile = getCurrentUserTasteProfile();
-  const useFilter = filter && filter !== "all" && VALID_FEED_FILTERS.has(filter);
+  const normalizedFilter = normalizeFeedFilter(filter);
+  const useFilter = normalizedFilter !== "all";
   const whereClause = useFilter ? `WHERE fi.item_type = ?` : "";
-  const filterParams = useFilter ? [filter] : [];
+  const filterParams = useFilter ? [normalizedFilter] : [];
 
   const followedCritics = new Set(
     (db.prepare(`SELECT critic_id FROM follows WHERE user_id = ?`).all(user.id) as Array<{ critic_id: number }>).map((row) => row.critic_id),

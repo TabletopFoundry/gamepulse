@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { EmptyState, PageShell, SectionHeading, formatDate } from "@/components/gamepulse-ui";
 import { getFeedData } from "@/lib/gamepulse";
-import { getSingle } from "@/lib/utils";
+import { normalizeFeedSearchParam } from "@/lib/query-params";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ const filters = [
 
 export default async function FeedPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
-  const filter = getSingle(params.filter) ?? "all";
+  const filter = normalizeFeedSearchParam(params.filter);
   const { items, releases, newsletterPreview } = getFeedData(filter);
 
   return (
@@ -35,7 +35,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
         <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300">GamePulse now prioritizes stories tied to critics you follow, games you saved, and titles closest to your taste profile — then mixes in major release and award signals.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {filters.map((item) => (
-            <Link key={item.value} href={item.value === "all" ? "/feed" : `/feed?filter=${item.value}`} className={`rounded-full px-5 py-3 text-sm font-semibold ${filter === item.value ? "bg-rose-500 text-white" : "border border-white/15 text-white/90"}`}>{item.label}</Link>
+            <Link key={item.value} href={item.value === "all" ? "/feed" : `/feed?filter=${item.value}`} aria-current={filter === item.value ? "page" : undefined} className={`rounded-full px-5 py-3 text-sm font-semibold ${filter === item.value ? "bg-rose-500 text-white" : "border border-white/15 text-white/90"}`}>{item.label}</Link>
           ))}
         </div>
       </section>
