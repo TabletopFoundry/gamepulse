@@ -69,6 +69,7 @@ export function SearchAutocomplete({
 
   const isOpen = isFocused && (suggestions.length > 0 || Boolean(trimmedQuery));
   const activeDescendant = highlightedIndex >= 0 ? `${listboxId}-option-${highlightedIndex}` : undefined;
+  const emptyStateId = `${panelId}-empty`;
 
   return (
     <div className="relative w-full max-w-xl">
@@ -85,8 +86,9 @@ export function SearchAutocomplete({
           role="combobox"
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          aria-controls={panelId}
+          aria-controls={isOpen && suggestions.length ? listboxId : undefined}
           aria-activedescendant={activeDescendant}
+          aria-describedby={isOpen && !suggestions.length && trimmedQuery ? emptyStateId : undefined}
           aria-label="Search games"
           aria-autocomplete="list"
           onFocus={() => setIsFocused(true)}
@@ -147,7 +149,7 @@ export function SearchAutocomplete({
               ))}
             </div>
           ) : (
-            <p className="px-4 py-3 text-sm text-slate-600">No direct title matches yet. Search the full browse view instead.</p>
+            <p id={emptyStateId} className="px-4 py-3 text-sm text-slate-600">No direct title matches yet. Search the full browse view instead.</p>
           )}
           <button
             type="button"
