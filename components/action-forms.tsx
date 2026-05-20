@@ -61,16 +61,13 @@ export function ReviewForm({
 }) {
   const [state, formAction] = useActionState(submitCommunityReview, null);
   const formRef = useRef<HTMLFormElement>(null);
+  const reviewStateKey = existingReview ? `${existingReview.createdAt}-${existingReview.rating}` : "new-review";
   const [reviewLength, setReviewLength] = useState(existingReview?.review.length ?? 0);
-
-  useEffect(() => {
-    setReviewLength(existingReview?.review.length ?? 0);
-  }, [existingReview]);
 
   useActionToast(state, { formRef, resetOnSuccess: false });
 
   return (
-    <form ref={formRef} action={formAction} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
+    <form key={reviewStateKey} ref={formRef} action={formAction} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
       <input type="hidden" name="path" value={`/games/${gameSlug}`} />
       <input type="hidden" name="slug" value={gameSlug} />
       <input type="hidden" name="gameId" value={gameId} />
