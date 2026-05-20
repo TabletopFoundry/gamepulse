@@ -75,6 +75,24 @@ function TasteProfileSummary({
   );
 }
 
+function TasteChartPlaceholder({ label, descriptionId }: { label: string; descriptionId: string }) {
+  return (
+    <div className="h-72 w-full rounded-[1.5rem] bg-slate-50/90 p-6" role="img" aria-label={label} aria-describedby={descriptionId}>
+      <div className="flex h-full flex-col items-center justify-center gap-5 rounded-[1.25rem] border border-dashed border-slate-200 bg-white/90">
+        <div className="relative h-40 w-40 animate-pulse rounded-full border border-slate-200 bg-[radial-gradient(circle_at_center,_rgba(251,113,133,0.14),_transparent_62%)]">
+          <div className="absolute inset-5 rounded-full border border-slate-200" />
+          <div className="absolute inset-10 rounded-full border border-slate-200" />
+          <div className="absolute inset-x-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-slate-200" />
+          <div className="absolute inset-y-1/2 left-4 right-4 h-px -translate-y-1/2 bg-slate-200" />
+        </div>
+        <div className="rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          Loading taste chart
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function TasteProfileChart({
   profile,
   accent = "#f43f5e",
@@ -141,7 +159,7 @@ export function LazyTasteProfileChart({
   if (!isVisible) {
     return (
       <div ref={containerRef} className="rounded-[2rem] border border-slate-200 bg-white/85 p-4 shadow-sm">
-        <div className="h-72 w-full" role="img" aria-label={label} aria-describedby={descriptionId} />
+        <TasteChartPlaceholder label={label} descriptionId={descriptionId} />
         <TasteProfileSummary profile={profile} summaryId={descriptionId} visible={showSummary} accent={accent} />
       </div>
     );
