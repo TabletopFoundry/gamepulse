@@ -151,7 +151,7 @@ export function NewsletterForm() {
   );
 }
 
-export function UnsubscribeNewsletterForm() {
+export function UnsubscribeNewsletterForm({ defaultEmail = "" }: { defaultEmail?: string }) {
   const [state, formAction] = useActionState(deleteNewsletterSignup, null);
   const formRef = useRef<HTMLFormElement>(null);
   useActionToast(state, { formRef });
@@ -166,6 +166,7 @@ export function UnsubscribeNewsletterForm() {
           type="email"
           required
           placeholder="you@example.com"
+          defaultValue={defaultEmail}
           className="rounded-2xl border border-slate-300 px-4 py-3 focus:border-rose-300"
           aria-label="Email address to remove from the newsletter"
         />

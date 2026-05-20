@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { getDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/gamepulse";
 import { MATCHED_CRITICS_CACHE_TAG, MAX_REVIEW_LENGTH, MIN_REVIEW_LENGTH, LIST_TYPES } from "@/lib/config";
+import { NEWSLETTER_EMAIL_COOKIE, NEWSLETTER_TOKEN_COOKIE, verifyNewsletterManageRequest } from "@/lib/newsletter";
 import { rateLimit } from "@/lib/rate-limit";
 
 export type ActionResult = {
@@ -15,8 +16,6 @@ export type ActionResult = {
 
 const VALID_LIST_TYPES = new Set<string>(LIST_TYPES);
 const EMAIL_REGEX = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
-const NEWSLETTER_EMAIL_COOKIE = "newsletter_email";
-const NEWSLETTER_TOKEN_COOKIE = "newsletter_manage_token";
 
 function getActionPath(formData: FormData, fallback: string) {
   const path = String(formData.get("path") ?? fallback);
@@ -229,18 +228,29 @@ export async function deleteNewsletterSignup(_prev: ActionResult | null, formDat
     const cookieEmail = cookieStore.get(NEWSLETTER_EMAIL_COOKIE)?.value ?? "";
     const cookieToken = cookieStore.get(NEWSLETTER_TOKEN_COOKIE)?.value ?? "";
     const tokenRow = db.prepare(`SELECT token FROM newsletter_manage_tokens WHERE email = ?`).get(email) as { token: string } | undefined;
+    const verification = verifyNewsletterManageRequest({
+      email,
+      cookieEmail,
+      cookieToken,
+      storedToken: tokenRow?.token,
+    });
 
-    if (cookieEmail === email && cookieToken && tokenRow?.token === cookieToken) {
-      db.transaction(() => {
-        db.prepare(`DELETE FROM newsletter_signups WHERE email = ?`).run(email);
-        db.prepare(`DELETE FROM newsletter_manage_tokens WHERE email = ?`).run(email);
-      })();
-      cookieStore.delete(NEWSLETTER_EMAIL_COOKIE);
-      cookieStore.delete(NEWSLETTER_TOKEN_COOKIE);
+    if (!verification.ok) {
+      return {
+        success: false,
+        message: "We couldn't verify this request in the current browser. Open the manage page from the browser you used to subscribe, or subscribe again to refresh your access.",
+      };
     }
 
+    db.transaction(() => {
+      db.prepare(`DELETE FROM newsletter_signups WHERE email = ?`).run(email);
+      db.prepare(`DELETE FROM newsletter_manage_tokens WHERE email = ?`).run(email);
+    })();
+    cookieStore.delete(NEWSLETTER_EMAIL_COOKIE);
+    cookieStore.delete(NEWSLETTER_TOKEN_COOKIE);
+
     revalidatePath("/newsletter/manage");
-    return { success: true, message: "If that email was subscribed, it has been removed." };
+    return { success: true, message: "The newsletter email has been removed." };
   } catch {
     return { success: false, message: "Failed to update newsletter preferences. Please try again." };
   }
